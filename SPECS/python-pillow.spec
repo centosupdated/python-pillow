@@ -23,12 +23,12 @@
 
 Name:           python-pillow
 Version:        2.0.0
-Release:        17%{?snap}%{?dist}
+Release:        19%{?snap}%{?dist}
 Summary:        Python image processing library
 
 # License: see http://www.pythonware.com/products/pil/license.htm
 License:        MIT
-URL:            http://python-imaging.github.com/Pillow/
+URL:            http://python-pillow.github.io/
 
 # Obtain the tarball for a certain commit via:
 #  wget --content-disposition https://github.com/python-imaging/Pillow/tarball/$commit
@@ -51,7 +51,7 @@ BuildRequires:  zlib-devel
 BuildRequires:  freetype-devel
 BuildRequires:  sane-backends-devel
 # Don't build with webp support on s390* and ppc* archs
-# see bug #962091
+# see bug #962091 and #1127230
 %ifnarch s390 s390x ppc ppc64
 BuildRequires:  libwebp-devel
 %endif
@@ -364,6 +364,13 @@ popd
 %endif
 
 %changelog
+* Mon Oct 06 2014 Michal Minar <miminar@redhat.com> 2.0.0-19gitd1c6db8
+- Reenabled webp support on little endian archs.
+
+* Mon Aug 18 2014 Michal Minar <miminar@redhat.com> 2.0.0-18gitd1c6db8
+- Disabled webp support on ppc64le due to #962091 and #1127230.
+- Updated URL.
+
 * Fri Feb 21 2014 Michal Minar <miminar@redhat.com> 2.0.0-17gitd1c6db8
 - Wiped out some memory leaks.
 
