@@ -23,7 +23,7 @@
 
 Name:           python-pillow
 Version:        2.0.0
-Release:        19%{?snap}%{?dist}
+Release:        20%{?snap}%{?dist}
 Summary:        Python image processing library
 
 # License: see http://www.pythonware.com/products/pil/license.htm
@@ -40,6 +40,15 @@ Patch0:         python-pillow-archs.patch
 Patch1:         python-pillow_endian.patch
 Patch2:         python-pillow-2.0.0_bytearray.patch
 Patch3:         python-pillow-2.0.0_memleaks.patch
+# Combined fixes for CVE-2020-5312 improperly restricted operations on memory buffer in libImaging/PcxDecode.c
+# https://bugzilla.redhat.com/show_bug.cgi?id=1789533
+# https://github.com/python-pillow/Pillow/commit/93b22b846e0269ee9594ff71a72bec02d2bea8fd
+# and for CVE-2019-16865 reading specially crafted image files leads to allocation of large amounts of memory and denial of service
+# this one is implemented only partially because this old version of Pillow does not support all vulnerable file types
+# https://bugzilla.redhat.com/show_bug.cgi?id=1774066
+# https://github.com/python-pillow/Pillow/commit/cc16025e234b7a7a4dd3a86d2fdc0980698db9cc
+# https://github.com/python-pillow/Pillow/commit/b36c1bc943d554ba223086c7efb502d080f73905
+Patch4:         CVE-2020-5312_CVE-2019-16865.patch
 
 BuildRequires:  python2-devel
 BuildRequires:  python-setuptools
@@ -207,6 +216,7 @@ PIL image wrapper for Qt.
 %patch1 -p1 -b .endian
 %patch2 -p1 -b .byte_array
 %patch3 -p1 -b .memleaks
+%patch4 -p2 -b .cves
 
 %if %{with_python3}
 # Create Python 3 source tree
@@ -364,6 +374,11 @@ popd
 %endif
 
 %changelog
+* Wed Feb 12 2020 Lumír Balhar <lbalhar@redhat.com> - 2.0.0-20gitd1c6db8
+- Combined fixes for CVE-2020-5312 and CVE-2019-16865
+Resolves: rhbz#1789533
+Resolves: rhbz#1774066
+
 * Mon Oct 06 2014 Michal Minar <miminar@redhat.com> 2.0.0-19gitd1c6db8
 - Reenabled webp support on little endian archs.
 
