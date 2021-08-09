@@ -8,7 +8,7 @@
 
 Name:           python-%{srcname}
 Version:        5.1.1
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        Python image processing library
 
 # License: see http://www.pythonware.com/products/pil/license.htm
@@ -94,6 +94,11 @@ Patch16:        CVE-2021-28677.patch
 # Upstream fix: https://github.com/python-pillow/Pillow/commit/496245aa4365d0827390bd0b6fbd11287453b3a1
 # Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-28678
 Patch17:        CVE-2021-28678.patch
+# CVE-2021-34552: buffer overflow in Convert.c because it allow an attacker to pass
+# controlled parameters directly into a convert function
+# Upstream fix: https://github.com/python-pillow/Pillow/pull/5567
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1982378
+Patch18:        CVE-2021-34552.patch
 
 BuildRequires:  freetype-devel
 BuildRequires:  gcc
@@ -238,6 +243,10 @@ popd
 
 
 %changelog
+* Mon Aug 02 2021 Charalampos Stratakis <cstratak@redhat.com> - 5.1.1-16
+- Fix for CVE-2021-34552
+Resolves: rhbz#1982378
+
 * Mon Jun 14 2021 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-15
 - Fixes for CVE-2021-25288, CVE-2021-25287, CVE-2021-28675, CVE-2021-28676,
 CVE-2021-28677 and CVE-2021-28678
