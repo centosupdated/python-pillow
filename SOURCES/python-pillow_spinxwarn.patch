@@ -1,0 +1,12 @@
+diff -rupN --no-dereference Pillow-8.2.0/docs/Makefile Pillow-8.2.0-new/docs/Makefile
+--- Pillow-8.2.0/docs/Makefile	2021-04-01 19:58:27.000000000 +0200
++++ Pillow-8.2.0-new/docs/Makefile	2021-04-02 07:41:32.797022925 +0200
+@@ -42,7 +42,7 @@ clean:
+ 	-rm -rf $(BUILDDIR)/*
+ 
+ html:
+-	$(SPHINXBUILD) -b html -W --keep-going $(ALLSPHINXOPTS) $(BUILDDIR)/html
++	$(SPHINXBUILD) -b html --keep-going $(ALLSPHINXOPTS) $(BUILDDIR)/html
+ 	@echo
+ 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
+ 
