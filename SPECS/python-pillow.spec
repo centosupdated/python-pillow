@@ -8,7 +8,7 @@
 
 Name:           python-%{srcname}
 Version:        5.1.1
-Release:        12%{?dist}
+Release:        16%{?dist}
 Summary:        Python image processing library
 
 # License: see http://www.pythonware.com/products/pil/license.htm
@@ -32,14 +32,73 @@ Patch3:         CVE-2020-5312_CVE-2019-16865.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1789535
 # https://github.com/python-pillow/Pillow/commit/a79b65c47c7dc6fe623aadf09aa6192fc54548f3
 Patch4:         CVE-2020-5311.patch
-# CVE-2020-11538 out-of-bounds reads/writes in the parsing of SGI image files in expandrow/expandrow2
-# Upstream fix: https://github.com/python-pillow/Pillow/pull/4504/
-# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1852814
-Patch5:         CVE-2020-11538.patch
 # CVE-2020-5313 out-of-bounds read in ImagingFliDecode when loading FLI images
 # Upstream fix: https://github.com/python-pillow/Pillow/commit/a09acd0decd8a87ccce939d5ff65dab59e7d365b?patch
 # Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1789532
-Patch6:         CVE-2020-5313.patch
+Patch5:         CVE-2020-5313.patch
+# CVE-2020-11538 out-of-bounds reads/writes in the parsing of SGI image files in expandrow/expandrow2
+# Upstream fix: https://github.com/python-pillow/Pillow/pull/4504/
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1852814
+Patch6:         CVE-2020-11538.patch
+# CVE-2020-35653 decoding a crafted PCX file could result in buffer over-read
+# Note that there is a wrong CVE number in the commit msg
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/2f409261eb1228e166868f8f0b5da5cda52e55bf
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1915432
+Patch7:         CVE-2020-35653.patch
+# CVE-2020-35655 decoding crafted SGI RLE image files could result in buffer over-read
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/120eea2e4547a7d1826afdf01563035844f0b7d5
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-35653
+Patch8:         CVE-2020-35655.patch
+# CVE-2021-25290 negative-offset memcpy with an invalid size in TiffDecode.c
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/86f02f7c70862a0954bfe8133736d352db978eaa
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1934685
+Patch9:         CVE-2021-25290.patch
+# CVE-2021-25292 backtracking regex in PDF parser could be used as a DOS attack
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/3bce145966374dd39ce58a6fc0083f8d1890719c
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-25292
+Patch10:        CVE-2021-25292.patch
+# CVE-2021-25293 out-of-bounds read in SGIRleDecode.c
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/4853e522bddbec66022c0915b9a56255d0188bf9
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-25293
+Patch11:        CVE-2021-25293.patch
+# CVE-2021-27921 reported size of a contained image is not properly checked for a BLP container
+# CVE-2021-27922 reported size of a contained image is not properly checked for an ICNS container
+# CVE-2021-27923 reported size of a contained image is not properly checked for an ICO container
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/480f6819b592d7f07b9a9a52a7656c10bbe07442
+# Tracking bugs:
+#   - https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-27921
+#   - https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-27922
+#   - https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-27923
+Patch12:        CVE-2021-27921_27922_27923.patch
+# CVE-2021-25288 and 25287 out-of-bounds read in J2kDecode in j2ku_gray_i and j2ku_graya_la
+# Upstream fixes this patch combines:
+# - Original fix for the CVEs: https://github.com/python-pillow/Pillow/commit/3bf5eddb89afdf690eceaa52bc4d3546ba9a5f87
+# - Older commit the fix is based on: https://github.com/python-pillow/Pillow/commit/cf6da6b79080a8c16984102fdc85f7ce28dca613
+# Tracking bugs:
+# - https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-25287
+# - https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-25288
+Patch13:        CVE-2021-25287_25288.patch
+# CVE-2021-28675 DoS in PsdImagePlugin
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/22e9bee4ef225c0edbb9323f94c26cee0c623497
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-28675
+Patch14:        CVE-2021-28675.patch
+# CVE-2021-28676 infinite loop in FliDecode.c can lead to DoS
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/bb6c11fb889e6c11b0ee122b828132ee763b5856
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-28676
+Patch15:        CVE-2021-28676.patch
+# CVE-2021-28677 DoS in the open phase via a malicious EPS file
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/5a5e6db0abf4e7a638fb1b3408c4e495a096cb92
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-28677
+Patch16:        CVE-2021-28677.patch
+# CVE-2021-28678 improper check in BlpImagePlugin can lead to DoS
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/496245aa4365d0827390bd0b6fbd11287453b3a1
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2021-28678
+Patch17:        CVE-2021-28678.patch
+# CVE-2021-34552: buffer overflow in Convert.c because it allow an attacker to pass
+# controlled parameters directly into a convert function
+# Upstream fix: https://github.com/python-pillow/Pillow/pull/5567
+# Tracking bug: https://bugzilla.redhat.com/show_bug.cgi?id=1982378
+Patch18:        CVE-2021-34552.patch
 
 BuildRequires:  freetype-devel
 BuildRequires:  gcc
@@ -184,13 +243,31 @@ popd
 
 
 %changelog
-* Mon Jul 13 2020 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-12
-- Fix for CVE-2020-5313
-Resolves: rhbz#1789532
+* Mon Aug 02 2021 Charalampos Stratakis <cstratak@redhat.com> - 5.1.1-16
+- Fix for CVE-2021-34552
+Resolves: rhbz#1982378
 
-* Mon Jul 13 2020 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-11
+* Mon Jun 14 2021 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-15
+- Fixes for CVE-2021-25288, CVE-2021-25287, CVE-2021-28675, CVE-2021-28676,
+CVE-2021-28677 and CVE-2021-28678
+Resolves: rhbz#1958231, rhbz#1958226, rhbz#1958240, rhbz#1958252, rhbz#1958257, rhbz#1958263
+
+* Fri Apr 09 2021 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-14
+- Fixes for CVE-2021-25290, CVE-2021-25292, CVE-2021-25293, CVE-2021-27921
+CVE-2021-27922, and CVE-2021-27923
+Resolves: rhbz#1934685 rhbz#1934699 rhbz#1934705 rhbz#1935384 rhbz#1935396 rhbz#1935401
+
+* Thu Feb 18 2021 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-13
+- Fixes for CVE-2020-35653 and CVE-2020-35655
+Resolves: rhbz#1915420 rhbz#1915432
+
+* Mon Jul 13 2020 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-12
 - Fix for CVE-2020-11538
 Resolves: rhbz#1852814
+
+* Wed Mar 04 2020 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-11
+- Fix for CVE-2020-5313
+Resolves: rhbz#1789532
 
 * Mon Feb 17 2020 Lumír Balhar <lbalhar@redhat.com> - 5.1.1-10
 - Bump and rebuild for gating to deliver CVE fixes
