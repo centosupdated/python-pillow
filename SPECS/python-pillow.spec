@@ -260,7 +260,7 @@ popd
 * Fri Feb 11 2022 Charalampos Stratakis <cstratak@redhat.com> - 5.1.1-18
 - Fixup for CVE-2022-22817
 - Security fixes for CVE-2022-22815, CVE-2022-22816
-Resolves: rhbz#2042522
+Resolves: rhbz#2042511, rhbz#2042522
 
 * Fri Feb 04 2022 Charalampos Stratakis <cstratak@redhat.com> - 5.1.1-17
 - Fix for CVE-2022-22817
