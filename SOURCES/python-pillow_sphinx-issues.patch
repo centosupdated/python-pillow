@@ -1,0 +1,11 @@
+diff -rupN --no-dereference Pillow-8.2.0/docs/conf.py Pillow-8.2.0-new/docs/conf.py
+--- Pillow-8.2.0/docs/conf.py	2021-04-01 19:58:27.000000000 +0200
++++ Pillow-8.2.0-new/docs/conf.py	2021-04-02 07:41:32.879022927 +0200
+@@ -32,7 +32,6 @@ extensions = [
+     "sphinx.ext.autodoc",
+     "sphinx.ext.intersphinx",
+     "sphinx.ext.viewcode",
+-    "sphinx_issues",
+     "sphinx_removed_in",
+ ]
+ 
