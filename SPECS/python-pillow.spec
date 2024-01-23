@@ -23,7 +23,7 @@
 
 Name:           python-pillow
 Version:        2.0.0
-Release:        23%{?snap}%{?dist}
+Release:        24%{?snap}%{?dist}
 Summary:        Python image processing library
 
 # License: see http://www.pythonware.com/products/pil/license.htm
@@ -67,6 +67,10 @@ Patch19:        CVE-2022-22817.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=2042511
 # https://bugzilla.redhat.com/show_bug.cgi?id=2042522
 Patch20:        CVE-2022-22815_CVE-2022-22816.patch
+# CVE-2023-44271 python-pillow: uncontrolled resource consumption when textlength
+# in an ImageDraw instance operates on a long text argument
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/1fe1bb49c452b0318cad12ea9d97c3bef188e9a7
+Patch21:        CVE-2023-44271.patch
 
 
 BuildRequires:  python2-devel
@@ -239,6 +243,7 @@ PIL image wrapper for Qt.
 %patch5 -p2 -b .cve_2020_5313
 %patch19 -p1 -b .CVE-2022-22817
 %patch20 -p1 -b .CVE-2022-22815_CVE-2022-22816
+%patch21 -p1 -b .CVE-2023-44271
 
 %if %{with_python3}
 # Create Python 3 source tree
@@ -396,6 +401,10 @@ popd
 %endif
 
 %changelog
+* Mon Nov 13 2023 Lumír Balhar <lbalhar@redhat.com> - 2.0.0-24gitd1c6db8
+- Security fix for CVE-2023-44271
+Resolves: RHEL-15459
+
 * Fri Feb 11 2022 Charalampos Stratakis <cstratak@redhat.com> - 2.0.0-23gitd1c6db8
 - Fixup for CVE-2022-22817
 - Security fixes for CVE-2022-22815, CVE-2022-22816
