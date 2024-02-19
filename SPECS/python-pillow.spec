@@ -23,7 +23,7 @@
 
 Name:           python-pillow
 Version:        2.0.0
-Release:        24%{?snap}%{?dist}
+Release:        25%{?snap}%{?dist}
 Summary:        Python image processing library
 
 # License: see http://www.pythonware.com/products/pil/license.htm
@@ -71,6 +71,10 @@ Patch20:        CVE-2022-22815_CVE-2022-22816.patch
 # in an ImageDraw instance operates on a long text argument
 # Upstream fix: https://github.com/python-pillow/Pillow/commit/1fe1bb49c452b0318cad12ea9d97c3bef188e9a7
 Patch21:        CVE-2023-44271.patch
+# CVE-2023-50447 python-pillow: pillow:Arbitrary Code Execution via the environment parameter
+# Upstream fix: https://github.com/python-pillow/Pillow/commit/02c6183d41c68a8dd080f5739f566bd82485822d
+# Patch rebased and tests converted from pytest to unittests.
+Patch22:        CVE-2023-50447.patch
 
 
 BuildRequires:  python2-devel
@@ -244,6 +248,7 @@ PIL image wrapper for Qt.
 %patch19 -p1 -b .CVE-2022-22817
 %patch20 -p1 -b .CVE-2022-22815_CVE-2022-22816
 %patch21 -p1 -b .CVE-2023-44271
+%patch22 -p1 -b .CVE-2023-50447
 
 %if %{with_python3}
 # Create Python 3 source tree
@@ -401,6 +406,10 @@ popd
 %endif
 
 %changelog
+* Thu Feb 08 2024 Lumír Balhar <lbalhar@redhat.com> - 2.0.0-25gitd1c6db8
+- Security fix for CVE-2023-50447
+Resolves: RHEL-22239
+
 * Mon Nov 13 2023 Lumír Balhar <lbalhar@redhat.com> - 2.0.0-24gitd1c6db8
 - Security fix for CVE-2023-44271
 Resolves: RHEL-15459
